@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Shiproom: a fictional product-release workspace featuring the TensorPass AI Connect web SDK.">
+<title>Shiproom — AI Connect engineering lab</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav"><a href="./" class="brand"><span class="mark">S</span> SHIPROOM</a><a class="outline" href="https://github.com/JamesHarrisonBurt-AST/aiconnect-swiftui-demo">Source on GitHub ↗</a></header>
+<main>
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span> ENGINEERING LAB / FICTIONAL DATA</div>
+    <h1>Make the next<br><span>release count.</span></h1>
+    <p>A product decision workspace with real AI Connect chat and transparent, read-only release tools. Bring your own connected AI account.</p>
+  </section>
+  <section class="metrics" aria-label="Fictional release status">
+    <article><span>Crash-free sessions</span><strong>99.92%</strong><small>Target 99.90%</small></article>
+    <article><span>p95 launch</span><strong>760 <em>ms</em></strong><small>Budget 900 ms</small></article>
+    <article><span>Open blockers</span><strong class="warn">02</strong><small>Review required</small></article>
+  </section>
+  <div class="workspace">
+    <aside class="panel sidebar">
+      <h2>Northstar 2.4</h2><p class="muted">Fictional release snapshot</p>
+      <div class="line"><span>VoiceOver focus</span><span class="pill warn">Blocked</span></div>
+      <div class="line"><span>Rollback drill</span><span class="pill warn">Pending</span></div>
+      <div class="line"><span>Launch performance</span><span class="pill ok">Pass</span></div>
+      <div class="line"><span>Dynamic Type</span><span class="pill ok">Pass</span></div>
+      <div class="privacy"><h3>Connection boundary</h3><p>The native app does not collect provider credentials. When connected through AI Wallet, credentials remain in the wallet. Browser web-account sign-ins follow the SDK’s own credential handling.</p><a href="https://tensorpass.app/docs/providers/web-accounts">Read account details ↗</a></div>
+      <div class="privacy"><h3>Demo setup</h3><p>On iPhone and iPad use the TensorPass app with Safari AI Wallet enabled. On desktop use a supported AI Wallet browser extension. The demo includes no site key or free-answer guarantee.</p><a href="https://tensorpass.app/wallet">Install or configure AI Wallet ↗</a></div>
+    </aside>
+    <section class="panel assistant" aria-labelledby="review-title">
+      <div class="assistant-head"><div><div class="eyebrow">AI CONNECT / LIVE SDK</div><h2 id="review-title">Release reviewer</h2></div><span id="sdk-status" role="status" class="pill">Loading SDK…</span></div>
+      <p class="muted" id="sdk-notice">Connect your AI account in the chat. Choose a prompt or ask about the sample release. No AI responses are fabricated by this site.</p>
+      <noscript><p>JavaScript is required to run the AI Connect SDK.</p></noscript>
+      <aiconnect-chat variant="inline" heading="Northstar reviewer" credit tool-images="false"
+        system="You are a software release reviewer for the fictional Northstar demo. Use the provided read-only tools before making any recommendation about release facts, quality checks, or rollout options. Cite tool names and distinguish fictional data from advice. Never claim that you deployed, signed off, accessed production, or changed anything. If a blocker is unresolved, recommend delaying production rollout. Be concise and actionable."
+        suggestions='["Should Northstar 2.4 ship today?", "Review outstanding accessibility checks", "Compare the rollout options"]'
+        tool-labels='{"get_release_brief":"Reading the release brief","get_quality_checks":"Reading quality checks","compare_rollout_options":"Comparing rollout options"}'>
+      </aiconnect-chat>
+      <div id="sdk-fallback" hidden><strong>AI Connect could not load.</strong><p>Check the network connection and retry. The sample metrics and tool catalog are still available.</p><button id="retry" class="outline">Reload workspace</button></div>
+    </section>
+    <aside class="panel trace" aria-labelledby="trace-title">
+      <div class="trace-head"><h2 id="trace-title">Tool trace</h2><button id="clear" class="outline">Clear</button></div>
+      <p class="muted">Actual tool calls only; no message text or credentials are logged.</p>
+      <ol id="events" aria-live="polite" aria-relevant="additions" class="events"><li id="empty">No calls yet. Ask the reviewer about the release.</li></ol>
+      <h3>Available read-only tools</h3>
+      <ul class="catalog"><li>get_release_brief</li><li>get_quality_checks</li><li>compare_rollout_options</li></ul>
+    </aside>
+  </div>
+</main>
+<footer>Independent portfolio demo · James Harrison Burt · Uses the open-source <a href="https://github.com/tensorpass/aiconnect">AI Connect SDK</a>. Not affiliated with TensorPass.</footer>
+<!-- Module installs tools before loading the SDK. -->
+<script type="module" src="workspace.mjs"></script>
+</body>
+</html>
