@@ -60,6 +60,11 @@ final class ProtocolLabModel {
     private func perform(_ scenario: ScriptedWallet.Scenario) async {
         let wallet = ScriptedWallet(scenario: scenario)
         let runner = ConversationRunner(wallet: wallet, tools: ReleaseTools())
+        // Steps are delivered through a stream, which keeps them in the order the loop produced them.
+        let (steps, continuation) = AsyncStream<ConversationStep>.makeStream()
+        let collector = Task { [weak self] in
+            for await step in steps { self?.record(step) }
+        }
         do {
             let link = try await wallet.status()
             switch link {
@@ -68,20 +73,25 @@ final class ProtocolLabModel {
             case .disconnected:
                 append(.status, "status → connected: false", "The page does not send chat to an origin that is not approved.")
             }
-            let result = try await runner.run(question: scenario.question) { [weak self] step in
-                Task { @MainActor in self?.record(step) }
+            let result = try await runner.run(question: scenario.question) { step in
+                continuation.yield(step)
             }
-            // Steps arrive through main-actor tasks; let them land before the summary.
-            await Task.yield()
+            continuation.finish()
+            await collector.value
             guard !Task.isCancelled else { return }
             outcome = "Answered in \(result.rounds) model call\(result.rounds == 1 ? "" : "s") with \(result.toolCalls) tool call\(result.toolCalls == 1 ? "" : "s")."
         } catch let failure as WalletFailure {
-            await Task.yield()
+            continuation.finish()
+            await collector.value
             append(.failure, "Wallet failure", WalletFailureCatalog.describe(failure))
             outcome = streamedText.isEmpty ? "No answer." : "The answer stopped after the text streamed so far."
         } catch ConversationError.notConnected {
+            continuation.finish()
+            await collector.value
             outcome = "Not connected: the visitor has to approve the site in AI Wallet first."
         } catch {
+            continuation.finish()
+            await collector.value
             append(.failure, "Error", String(describing: error))
             outcome = "The conversation stopped."
         }
