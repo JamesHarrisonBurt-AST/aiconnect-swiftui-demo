@@ -1,103 +1,129 @@
-# Shiproom — release decisions, powered by your AI
+# Shiproom: release decisions, prepared natively and answered through AI Connect
 
-**Independent SwiftUI + AI Connect engineering demo for iPhone and iPad.**
+[![CI](https://github.com/JamesHarrisonBurt-AST/aiconnect-swiftui-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/JamesHarrisonBurt-AST/aiconnect-swiftui-demo/actions/workflows/ci.yml)
 
-Shiproom turns a fictional product release into a small, reviewable decision workspace. Native SwiftUI provides scenario selection, local review checklists, reusable prompt templates and a browser handoff. The companion website runs TensorPass's real open-source AI Connect Web Components SDK, exposing three bounded, read-only tools to the connected model and showing a live, redacted tool trace.
+**A native SwiftUI app for iPhone and iPad, a Swift package for its core logic, and a browser workspace that runs TensorPass's open-source AI Connect SDK.**
 
-[Download the complete Xcode project (ZIP)](Shiproom_Xcode_Project.zip) · [Review the native SwiftUI source](ShiproomApp.swift) · [Review the tool layer](tools.mjs)
+Shiproom turns a fictional product release, Northstar 2.4, into a small review workspace. In the native app you pick a review scenario, tick a local checklist and write a private note. Shiproom builds a prompt from them and opens the browser workspace, where AI Connect lets the visitor's own AI account answer and call three read-only tools about the release. A protocol lab in the app shows how the page's side of an AI Connect conversation works, step by step.
 
-**Author:** James Harrison Burt · [GitHub profile](https://github.com/JamesHarrisonBurt-AST) · [App Store portfolio](https://apps.apple.com/us/developer/james-harrison-burt/id1578505380)
+This is an independent portfolio project. It is not a TensorPass product, and it is not affiliated with TensorPass.
 
-[Open the web demo](https://jamesharrisonburt-ast.github.io/aiconnect-swiftui-demo/) (requires GitHub Pages deployment and a supported AI account).
+## Features
 
-## Why this architecture
+**Native app (`App/`)**
+- **Review**: three scenarios (release readiness, accessibility audit, progressive rollout), each with its own checklist. Ticks are kept per scenario and saved between launches. A snapshot of the fictional release shows its metrics and quality checks.
+- **Private notes**: one note per scenario, stored in the Keychain (`kSecAttrAccessibleWhenUnlockedThisDeviceOnly`) and added to the prompt.
+- **Prompt and hand-off**: the prompt combines the scenario question, the checklist items still open and the note. **Open AI Connect workspace** opens the workspace in the browser with the prompt as a draft (`#aiconnect-draft=`), following the rules AI Connect uses for that fragment. Copy and Share are there too.
+- **Protocol lab**: runs the page's side of an AI Connect conversation against a scripted stand-in wallet, with five scenarios: a review with tool calls, a tool call the page rejects, a site that is not approved, an account out of credit, and an answer cut off mid-stream. A timeline shows `status`, `start` and `text` events, tool calls, tool results and failures, and a table lists the wallet protocol's failure codes.
+- **How it connects**: explains where the native app stops and the browser, AI Wallet and the provider take over, with setup steps and links to the TensorPass app and the workspace.
+- iPad and large layouts use a sidebar and two columns; iPhone uses tabs. The layout switches to one column at accessibility text sizes. Controls carry accessibility labels and values.
 
-AI Connect is a browser SDK, not a native Swift framework. On iOS and iPadOS the TensorPass app supplies AI Wallet in supported browser environments. An arbitrary embedded WKWebView cannot directly assume Safari extension access. Shiproom uses an explicit external-browser handoff rather than inventing an undocumented native bridge. The SwiftUI app never handles an AI provider password or secret.
+**Swift package (`Sources/ShiproomCore`)**
+- Scenarios, checklist, prompt composer, and the hand-off link builder with `encodeURIComponent`-compatible encoding.
+- Swift models of the wallet protocol: `WalletLink`, chat messages, tool calls and definitions, `ChatEvent`, `ChatResponse`, and the 29 failure codes of the protocol's error table.
+- `ConversationRunner`, the page's loop: each `chat` call is one model call, the page runs the tool calls and calls `chat` again with a tool message for each call's id, until the model answers in text.
+- `ReleaseTools`, the same three read-only tools as the web workspace (`tools.mjs`), with the same argument checks.
+- `ScriptedWallet`, the stand-in wallet used by the lab and the tests. `SecretStore`, with an in-memory store for tests.
+- 38 unit tests.
 
+**Browser workspace (repository root)**
+- A static page with `<aiconnect-chat>` from `@tensorpass/aiconnect-elements` 0.1.30, three read-only tools and a tool trace that records tool names, outcomes and durations, not arguments or conversation text. 8 Node tests cover the tools.
+
+## How it uses AI Connect
+
+AI Connect is a browser SDK. AI Wallet places `window.aiwallet` in pages opened in a browser: on an iPhone or iPad, Safari with AI Wallet from the TensorPass app, or the TensorPass app's own browser. A native app cannot reach the wallet, and the AI Connect README notes that a web view inside an iPhone or iPad app only gets the link to the TensorPass app. So Shiproom does not embed the chat or claim a native wallet connection. It prepares the review natively and hands off to the browser page, which loads AI Connect.
+
+The draft hand-off follows `packages/core/src/handOverDraft.ts` in AI Connect: the question goes in the fragment as `#aiconnect-draft=`, which stays in the browser; a page that already has a fragment keeps it; and a question whose encoded form passes 4,096 characters is left behind whole. The visitor sends the draft.
+
+The protocol lab is a model of the protocol, not a connection to AI Wallet. Its stand-in wallet answers from scripts and calls no model.
+
+```mermaid
+flowchart LR
+    subgraph Native["Shiproom app (SwiftUI, MVVM)"]
+        View["Review, Protocol lab,<br/>How it connects"]
+        VM["WorkspaceModel,<br/>ProtocolLabModel"]
+        KC["Keychain<br/>(private notes)"]
+        View --> VM
+        VM --> KC
+    end
+    subgraph Core["ShiproomCore (Swift package)"]
+        Prompt["PromptComposer,<br/>Checklist"]
+        Link["HandoffLink"]
+        Loop["ConversationRunner,<br/>wallet protocol models"]
+        Tools["ReleaseTools"]
+        Script["ScriptedWallet<br/>(stand-in, no model)"]
+        Loop --> Tools
+        Loop --> Script
+    end
+    VM --> Prompt
+    VM --> Link
+    VM --> Loop
+    Link -- "opens in browser,<br/>prompt as #aiconnect-draft=" --> Page["Workspace page<br/>aiconnect-chat + tools.mjs"]
+    Page -- "window.aiwallet" --> Wallet["AI Wallet<br/>(TensorPass app on iPhone/iPad)"]
+    Wallet --> Provider["Visitor's AI provider"]
 ```
-SwiftUI companion       HTTPS site + official SDK        AI Wallet / provider
-Scenario + checklist ──> Browser chat ────────────────> Visitor-approved account
-Copy prompt              ↓ listTools / callTool              ↓
-Open external URL        Fictional release data <────── Model tool request
-                         Redacted local tool trace
-```
 
-Only non-sensitive fictional release metrics are built into the website. There is no private backend, no payment action, no MCP endpoint pretending to exist and no fake assistant response. The model can recommend a release action but cannot perform one. This is an independent demo, not a TensorPass app or official integration.
+## Architecture
 
-## Reviewer walkthrough
+- **MVVM**: SwiftUI views hold no logic. `WorkspaceModel` and `ProtocolLabModel` are `@MainActor @Observable` view models.
+- **Package boundary**: everything that can be tested without UIKit or SwiftUI lives in `ShiproomCore`, which builds and tests on macOS and Linux. The app links it as a local package.
+- **async/await**: the conversation loop and the wallet transport are asynchronous; the wallet is reached through the `WalletTransport` protocol, so the scripted wallet and test doubles are interchangeable.
+- **Secrets**: the app stores no AI provider credential, because it never handles one. The only private text it keeps, the review notes, goes in the Keychain. The checklist, which holds no private text, is kept in `UserDefaults`.
 
-1. Open the Xcode project, choose an iPhone or iPad simulator, and run the Shiproom scheme.
-2. Choose Release readiness, Accessibility audit, or Progressive rollout. The native layout adapts to available width and Dynamic Type. Toggle local checklist items and copy a suggested prompt.
-3. Tap **Open AI Connect workspace**. The app opens the web demo in the default browser. On Apple mobile devices, TensorPass documents using its AI Wallet for Safari or the TensorPass browser. Install/configure an AI account and approve the site as required.
-4. Paste the prompt, or choose one of the web chat's built-in suggestions. The model can obtain the fictional facts using real AI Connect tool callbacks.
-5. Inspect the tool trace. It lists only recognized tool names, outcomes and callback duration. Clear removes the in-memory trace. A blocked accessibility check and pending rollback drill should be identified from tool evidence.
-
-No site key is committed. Wallet-connected chat is the intended path; free answers, site discovery and TensorPass web-account sign-in that require a site key are not configured. The public SDK is loaded at the pinned version 0.1.30 as documented in the upstream repository. If the CDN is unreachable, the page reports failure, not a fake connection. "SDK loaded" describes component registration, not AI account approval.
-
-## Project map (inside the complete Xcode ZIP)
-
-The public repository also exposes the SwiftUI file, browser sources and test file at its root for quick review. Download and extract the ZIP for the complete Xcode project with its shared scheme.
-
-| Path | Responsibilities |
+| Path | Contents |
 | --- | --- |
-| `Shiproom/ShiproomApp.swift` | Native navigation, scenarios, independent checklist state, accessible adaptive layout, clipboard/share, browser launch failure and connection guide |
-| `Shiproom.xcodeproj` | Universal iOS/iPadOS application and shared scheme |
-| `docs/index.html` and `docs/styles.css` | Responsive engineering dashboard, real AI Connect web component, setup and privacy notes |
-| `docs/workspace.mjs` | Pinned SDK loader, status/error handling, tool registration, bounded redacted trace |
-| `docs/tools.mjs` | Three read-only tools, strict input validation and fictional release snapshot |
-| `tests/tools.test.mjs` | Node's dependency-free test runner |
+| `App/Shiproom.xcodeproj` | The iOS/iPadOS app project and shared scheme |
+| `App/Shiproom/` | Views, view models, Keychain store |
+| `Sources/ShiproomCore/` | Core logic |
+| `Tests/ShiproomCoreTests/` | Unit tests |
+| `index.html`, `styles.css`, `workspace.mjs`, `tools.mjs` | Browser workspace |
+| `tools.test.mjs` | Node tests for the web tools |
+| `.github/workflows/ci.yml` | CI |
 
-### Build
+## Setup
 
-Requires Xcode 16+ on a Mac and the iOS 17 SDK or newer. The native UI targets iOS/iPadOS 17+. Actual Wallet support depends on the currently installed TensorPass version and supported browser/device requirements; follow its documentation.
+Requirements: Xcode 16 or later for the app (CI builds with Xcode 26.6), iOS/iPadOS 17 or later. The package also builds with Swift 6 on Linux.
 
 ```sh
-unzip Shiproom_Xcode_Project.zip
-cd Shiproom
-open Shiproom.xcodeproj
-xcodebuild -project Shiproom.xcodeproj -scheme Shiproom \
+git clone https://github.com/JamesHarrisonBurt-AST/aiconnect-swiftui-demo.git
+cd aiconnect-swiftui-demo
+
+# Package tests (macOS or Linux)
+swift test
+
+# App build
+xcodebuild -project App/Shiproom.xcodeproj -scheme Shiproom \
   -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+
+# Web tool tests
+node --test tools.test.mjs
+
+# Serve the browser workspace locally
+python3 -m http.server 8080
 ```
 
-To run on a physical iPhone/iPad, choose your development team under Signing & Capabilities, select the device, and build. No provider API key or secret configuration is necessary.
+Or open `App/Shiproom.xcodeproj` in Xcode, choose an iPhone or iPad simulator and run the Shiproom scheme. To run on a device, choose your development team under Signing & Capabilities.
 
-To serve the website locally for visual inspection, use a local static server:
+## Trying the AI Connect workspace
 
-```sh
-python3 -m http.server 8080 --directory docs
-```
+1. In the app, pick a scenario, tick checklist items and optionally save a note.
+2. Tap **Open AI Connect workspace**. The app opens the workspace address in your default browser.
+3. On iPhone and iPad, use Safari with AI Wallet from the TensorPass app, or the TensorPass browser. Connect your own AI account and approve the site when asked.
+4. Send the draft, or paste the prompt, and watch the tool trace.
 
-Open http://localhost:8080. A wallet may require a supported origin, browser and explicit site approval. For public deployment, configure GitHub Pages to serve the main branch's root directory over HTTPS.
+The workspace address is `https://jamesharrisonburt-ast.github.io/aiconnect-swiftui-demo/`. It is served only if GitHub Pages is enabled for this repository; at the time of writing it returns 404, so serve the repository root locally as shown above. No site key is included, so free answers and TensorPass web-account sign-in are not configured; the wallet-connected path is the intended one.
 
-## Testing and review evidence
+## Continuous integration
 
-```sh
-node --test tests/tools.test.mjs
-node --check docs/workspace.mjs
-```
+The CI workflow runs three jobs: `swift test` for the package on `macos-latest`, `xcodebuild` for the app on the iOS Simulator on `macos-latest`, and the Node tests for the web tools. The app build in CI proves that the app compiles; it does not run the app on a simulator or device, and the live AI Connect and AI Wallet flow has not been tested end to end from this repository.
 
-Run `node --test tools.test.mjs` at the public repository root or the command above inside the extracted project.
+## Why I built this
 
-Eight automated tests passed in the available Node.js environment: tool schemas, sample metrics, filtering, all checks, rollback options, rejection of unexpected/malformed inputs, redacted trace and observer failure isolation. JavaScript entry-point syntax also checked.
+I build native iOS apps in SwiftUI, and I wanted to understand how AI Connect changes the economics of AI features: the visitor's own account answers, so the site carries no inference bill. I also wanted to be precise about what a native app can and cannot do with a browser wallet. Shiproom keeps the native work native, hands off to the browser where AI Connect runs, and uses the protocol lab to show the conversation loop, tool calls and failure codes that a page handles.
 
-**Verification limits:** The creation environment does not provide Xcode, an Apple simulator, a connected AI Wallet, or signed iOS hardware. The native app's compile, device behavior and live model/wallet round-trip therefore require verification on a Mac and a supported browser/device. The sample metrics describe fictional data, not measured application performance. No claims of native SDK support or upstream contributions are made.
+## Credits
 
-## Security and accessibility
+- [TensorPass AI Connect](https://github.com/tensorpass/aiconnect), Apache-2.0, and the [wallet protocol](https://tensorpass.app/docs/protocol/wallet-provider).
+- TensorPass, AI Connect and AI Wallet are TensorPass marks, used here only to identify the SDK.
 
-- No provider credentials in the Swift source, no native credential collection, and no app server. The AI Wallet flow keeps credentials in that wallet; web account flows have their own storage and token characteristics described in upstream documentation.
-- Only the user explicitly invokes the browser or copies a prompt. No prompt is passed in a URL; the native checklist is in memory and never sent.
-- Tool definitions specify strict argument schemas; implementation independently rejects unknown tools, unknown fields, missing fields and invalid enum values. Tools cannot write files, deploy, charge money or mutate a service. The trace is bounded and records no arguments or prompts.
-- Native Dynamic Type, selected-state labels, descriptive accessibility labels, responsive two-column layout, and semantic web landmarks; real-device VoiceOver and accessibility testing remain follow-up work.
-
-## Sources and design notes
-
-- [TensorPass AI Connect](https://github.com/tensorpass/aiconnect) — upstream SDK and Web Components tool source interface.
-- [AI Connect documentation](https://tensorpass.app/docs) and [wallet setup](https://tensorpass.app/wallet).
-- [Site keys](https://github.com/tensorpass/aiconnect#the-site-key) and [account configuration](https://tensorpass.app/docs/providers/web-accounts).
-- Third-party SDK is distributed under Apache-2.0. TensorPass, AI Connect and AI Wallet are TensorPass marks; the project uses them only to identify the SDK. Shiproom's original code is provided for candidate review.
-
-## Next engineering milestones
-
-1. Run Xcode build and a two-device smoke test (iPhone and iPad, rotation and Dynamic Type).
-2. Verify a wallet-connected Safari session, actual provider-streamed response and model tool calls; capture a short demonstration and note the OS/app SDK versions.
-3. Explore a production architecture with a site key, authenticated MCP tools, origin-specific policy and explicit approval for any write operation — out of scope for this read-only demo.
+Author: James Harrison Burt · [GitHub](https://github.com/JamesHarrisonBurt-AST) · [App Store portfolio](https://apps.apple.com/us/developer/james-harrison-burt/id1578505380)
