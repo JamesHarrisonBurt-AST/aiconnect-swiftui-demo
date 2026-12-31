@@ -1,0 +1,242 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C0000000000000000000000A /* ShiproomApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00000000000000000000001 /* ShiproomApp.swift */; };
+		C0000000000000000000000B /* KeychainSecretStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00000000000000000000002 /* KeychainSecretStore.swift */; };
+		C0000000000000000000000C /* WorkspaceModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00000000000000000000003 /* WorkspaceModel.swift */; };
+		C0000000000000000000000D /* ProtocolLabModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00000000000000000000004 /* ProtocolLabModel.swift */; };
+		C0000000000000000000000E /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00000000000000000000005 /* Theme.swift */; };
+		C0000000000000000000000F /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00000000000000000000006 /* RootView.swift */; };
+		C00000000000000000000010 /* ReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00000000000000000000007 /* ReviewView.swift */; };
+		C00000000000000000000011 /* ProtocolLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00000000000000000000008 /* ProtocolLabView.swift */; };
+		C00000000000000000000012 /* ConnectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00000000000000000000009 /* ConnectionView.swift */; };
+		C00000000000000000000023 /* ShiproomCore in Frameworks */ = {isa = PBXBuildFile; productRef = C00000000000000000000022 /* ShiproomCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		C00000000000000000000001 /* ShiproomApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiproomApp.swift; sourceTree = "<group>"; };
+		C00000000000000000000002 /* KeychainSecretStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainSecretStore.swift; sourceTree = "<group>"; };
+		C00000000000000000000003 /* WorkspaceModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceModel.swift; sourceTree = "<group>"; };
+		C00000000000000000000004 /* ProtocolLabModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolLabModel.swift; sourceTree = "<group>"; };
+		C00000000000000000000005 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		C00000000000000000000006 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		C00000000000000000000007 /* ReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewView.swift; sourceTree = "<group>"; };
+		C00000000000000000000008 /* ProtocolLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolLabView.swift; sourceTree = "<group>"; };
+		C00000000000000000000009 /* ConnectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionView.swift; sourceTree = "<group>"; };
+		C00000000000000000000013 /* Shiproom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Shiproom.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C00000000000000000000018 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C00000000000000000000023 /* ShiproomCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C00000000000000000000014 = {
+			isa = PBXGroup;
+			children = (
+				C00000000000000000000015 /* Shiproom */,
+				C00000000000000000000016 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C00000000000000000000015 /* Shiproom */ = {
+			isa = PBXGroup;
+			children = (
+				C00000000000000000000001 /* ShiproomApp.swift */,
+				C00000000000000000000002 /* KeychainSecretStore.swift */,
+				C00000000000000000000003 /* WorkspaceModel.swift */,
+				C00000000000000000000004 /* ProtocolLabModel.swift */,
+				C00000000000000000000005 /* Theme.swift */,
+				C00000000000000000000006 /* RootView.swift */,
+				C00000000000000000000007 /* ReviewView.swift */,
+				C00000000000000000000008 /* ProtocolLabView.swift */,
+				C00000000000000000000009 /* ConnectionView.swift */,
+			);
+			path = Shiproom;
+			sourceTree = "<group>";
+		};
+		C00000000000000000000016 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C00000000000000000000013 /* Shiproom.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C0000000000000000000001A /* Shiproom */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0000000000000000000001C /* Build configuration list for PBXNativeTarget "Shiproom" */;
+			buildPhases = (
+				C00000000000000000000017 /* Sources */,
+				C00000000000000000000018 /* Frameworks */,
+				C00000000000000000000019 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Shiproom;
+			packageProductDependencies = (
+				C00000000000000000000022 /* ShiproomCore */,
+			);
+			productName = Shiproom;
+			productReference = C00000000000000000000013 /* Shiproom.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		PROJECT /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					C0000000000000000000001A = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = C0000000000000000000001B /* Build configuration list for PBXProject "Shiproom" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C00000000000000000000014;
+			packageReferences = (
+				C00000000000000000000021 /* XCLocalSwiftPackageReference ".." */,
+			);
+			productRefGroup = C00000000000000000000016 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C0000000000000000000001A /* Shiproom */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C00000000000000000000019 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C00000000000000000000017 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0000000000000000000000A /* ShiproomApp.swift in Sources */,
+				C0000000000000000000000B /* KeychainSecretStore.swift in Sources */,
+				C0000000000000000000000C /* WorkspaceModel.swift in Sources */,
+				C0000000000000000000000D /* ProtocolLabModel.swift in Sources */,
+				C0000000000000000000000E /* Theme.swift in Sources */,
+				C0000000000000000000000F /* RootView.swift in Sources */,
+				C00000000000000000000010 /* ReviewView.swift in Sources */,
+				C00000000000000000000011 /* ProtocolLabView.swift in Sources */,
+				C00000000000000000000012 /* ConnectionView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		C0000000000000000000001D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; COPY_PHASE_STRIP = NO; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		C0000000000000000000001E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; COPY_PHASE_STRIP = NO; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C0000000000000000000001F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = Shiproom; INFOPLIST_KEY_LSRequiresIPhoneOS = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks"); MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.allstartechnologies.shiproomdemo; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C00000000000000000000020 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = Shiproom; INFOPLIST_KEY_LSRequiresIPhoneOS = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks"); MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.allstartechnologies.shiproomdemo; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C0000000000000000000001B /* Build configuration list for PBXProject "Shiproom" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0000000000000000000001D /* Debug */,
+				C0000000000000000000001E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C0000000000000000000001C /* Build configuration list for PBXNativeTarget "Shiproom" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0000000000000000000001F /* Debug */,
+				C00000000000000000000020 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C00000000000000000000021 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C00000000000000000000022 /* ShiproomCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ShiproomCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = PROJECT /* Project object */;
+}

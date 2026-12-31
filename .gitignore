@@ -7,3 +7,5 @@ xcuserdata/
 *.p8
 *.pem
 *.mobileprovision
+.build/
+.swiftpm/
